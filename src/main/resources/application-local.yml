@@ -1,0 +1,6 @@
+# Desenvolvimento local. Login padrão admin / admin (troque com APP_USUARIO e APP_SENHA se quiser).
+app:
+  auth:
+    usuario: ${APP_USUARIO:admin}
+    senha: ${APP_SENHA:admin}
+    chave-lembrar: ${APP_CHAVE_LEMBRAR:chave-local-so-para-desenvolvimento}

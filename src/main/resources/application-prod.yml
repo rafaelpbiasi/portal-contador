@@ -1,0 +1,20 @@
+# Produção (Cloud Run). APP_USUARIO, APP_SENHA e APP_CHAVE_LEMBRAR são obrigatórias: sem elas o app não sobe.
+spring:
+  main:
+    lazy-initialization: true
+
+server:
+  # O Cloud Run termina o HTTPS e repassa X-Forwarded-*; assim os cookies saem com "Secure".
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        secure: true
+  tomcat:
+    threads:
+      max: 8
+
+logging:
+  level:
+    root: WARN
+    com.portalcontador: INFO

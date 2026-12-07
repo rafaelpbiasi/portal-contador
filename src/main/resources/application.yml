@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: portal-contador
+  profiles:
+    default: local
+  main:
+    banner-mode: off
+  jmx:
+    enabled: false
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: strict
+
+app:
+  auth:
+    usuario: ${APP_USUARIO:}
+    senha: ${APP_SENHA:}
+    chave-lembrar: ${APP_CHAVE_LEMBRAR:}
+    lembrar-por: P30D
+  llm:
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: ${LLM_MODEL:claude-opus-5-5}
+    max-tokens: 16000
+    timeout: PT120S
+
+logging:
+  level:
+    root: INFO

@@ -1,0 +1,32 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.log
+
+# Frontend
+node_modules/
+frontend/dist/
+# Gerado pelo "npm run build" do frontend
+src/main/resources/static/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Claude Code (configuração local)
+.claude/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Segredos
+.env
+
+# Variáveis do Cloud Run
+deploy/env.yaml

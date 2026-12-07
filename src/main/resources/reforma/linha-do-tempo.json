@@ -1,0 +1,96 @@
+{
+  "atualizadoEm": "2026-12-07",
+  "revisado": false,
+  "aviso": "Resumo informativo montado a partir da EC 132/2023 e da LC 214/2025. Ainda não foi revisado por um contador. Confira sempre o texto da norma nas fontes indicadas.",
+  "marcos": [
+    {
+      "id": "ec-132",
+      "data": "2023-12-20",
+      "titulo": "Promulgada a Emenda Constitucional 132/2023",
+      "descricao": "Aprova a reforma tributária do consumo: cria a CBS (federal), o IBS (estados e municípios) e o Imposto Seletivo, e define o calendário de transição até 2033 e a transição da partilha do IBS até 2077.",
+      "tributos": ["CBS", "IBS", "IS"],
+      "tipo": "norma",
+      "fontes": [
+        { "titulo": "EC 132/2023 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" }
+      ]
+    },
+    {
+      "id": "lc-214",
+      "data": "2025-01-16",
+      "titulo": "Publicada a Lei Complementar 214/2025",
+      "descricao": "Institui e regulamenta o IBS, a CBS e o Imposto Seletivo: fatos geradores, base de cálculo, regimes diferenciados e específicos, créditos, split payment, cashback e as regras de transição.",
+      "tributos": ["CBS", "IBS", "IS"],
+      "tipo": "norma",
+      "fontes": [
+        { "titulo": "LC 214/2025 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ]
+    },
+    {
+      "id": "ano-teste",
+      "data": "2026-01-01",
+      "titulo": "Ano de teste: CBS 0,9% e IBS 0,1%",
+      "descricao": "CBS (0,9%) e IBS (0,1%) passam a ser destacados nos documentos fiscais em caráter de teste. O valor pode ser compensado com PIS/Cofins, e quem cumpre as obrigações acessórias fica dispensado do recolhimento. Os tributos atuais continuam valendo normalmente.",
+      "tributos": ["CBS", "IBS"],
+      "tipo": "transicao",
+      "fontes": [
+        { "titulo": "LC 214/2025 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" },
+        { "titulo": "EC 132/2023 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" }
+      ]
+    },
+    {
+      "id": "cbs-plena",
+      "data": "2027-01-01",
+      "titulo": "CBS passa a valer de verdade; PIS e Cofins são extintos",
+      "descricao": "A CBS começa a ser cobrada e substitui PIS e Cofins. O IPI tem alíquota zerada, exceto para produtos que tenham industrialização incentivada na Zona Franca de Manaus. Começa o Imposto Seletivo. O IBS segue em 0,1% (0,05% estadual e 0,05% municipal) em 2027 e 2028. Empresas do Simples Nacional passam a poder optar por recolher IBS e CBS pelo regime regular.",
+      "tributos": ["CBS", "IBS", "IS", "PIS/Cofins", "IPI"],
+      "tipo": "transicao",
+      "fontes": [
+        { "titulo": "LC 214/2025 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" },
+        { "titulo": "EC 132/2023 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" }
+      ]
+    },
+    {
+      "id": "transicao-icms-iss",
+      "data": "2029-01-01",
+      "titulo": "Começa a troca de ICMS e ISS pelo IBS",
+      "descricao": "As alíquotas de ICMS e ISS caem para 90% em 2029, 80% em 2030, 70% em 2031 e 60% em 2032, enquanto o IBS sobe na mesma proporção. Também começa a transição da partilha do IBS entre estados e municípios (da origem para o destino), que vai até 2077.",
+      "tributos": ["IBS", "ICMS", "ISS"],
+      "tipo": "transicao",
+      "fontes": [
+        { "titulo": "EC 132/2023 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" },
+        { "titulo": "LC 214/2025 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm" }
+      ]
+    },
+    {
+      "id": "modelo-completo",
+      "data": "2033-01-01",
+      "titulo": "Modelo novo completo: ICMS e ISS são extintos",
+      "descricao": "O IBS passa a ser cobrado integralmente e ICMS e ISS deixam de existir. Ficam CBS, IBS e Imposto Seletivo no lugar de PIS, Cofins, IPI, ICMS e ISS.",
+      "tributos": ["CBS", "IBS", "IS", "ICMS", "ISS"],
+      "tipo": "transicao",
+      "fontes": [
+        { "titulo": "EC 132/2023 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" }
+      ]
+    },
+    {
+      "id": "fim-partilha",
+      "data": "2077-12-31",
+      "titulo": "Fim da transição da partilha do IBS",
+      "descricao": "Termina a transição federativa da arrecadação do IBS, que passa a pertencer integralmente ao estado e ao município de destino.",
+      "tributos": ["IBS"],
+      "tipo": "transicao",
+      "fontes": [
+        { "titulo": "EC 132/2023 (Planalto)", "url": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm" }
+      ]
+    }
+  ],
+  "quadroPorAno": [
+    { "ano": "2026",      "cbs": "0,9% (teste)", "ibs": "0,1% (teste)", "pisCofins": "Vigentes", "ipi": "Vigente", "icmsIss": "100%" },
+    { "ano": "2027–2028", "cbs": "Cobrança integral", "ibs": "0,1% (0,05% + 0,05%)", "pisCofins": "Extintos", "ipi": "Zerado (exceto ZFM)", "icmsIss": "100%" },
+    { "ano": "2029",      "cbs": "Integral", "ibs": "Parcial", "pisCofins": "Extintos", "ipi": "Zerado (exceto ZFM)", "icmsIss": "90%" },
+    { "ano": "2030",      "cbs": "Integral", "ibs": "Parcial", "pisCofins": "Extintos", "ipi": "Zerado (exceto ZFM)", "icmsIss": "80%" },
+    { "ano": "2031",      "cbs": "Integral", "ibs": "Parcial", "pisCofins": "Extintos", "ipi": "Zerado (exceto ZFM)", "icmsIss": "70%" },
+    { "ano": "2032",      "cbs": "Integral", "ibs": "Parcial", "pisCofins": "Extintos", "ipi": "Zerado (exceto ZFM)", "icmsIss": "60%" },
+    { "ano": "2033 em diante", "cbs": "Integral", "ibs": "Integral", "pisCofins": "Extintos", "ipi": "Zerado (exceto ZFM)", "icmsIss": "Extintos" }
+  ]
+}

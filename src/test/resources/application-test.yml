@@ -1,0 +1,7 @@
+app:
+  auth:
+    usuario: teste
+    senha: senha-de-teste
+    chave-lembrar: chave-de-teste
+  llm:
+    api-key: ""
