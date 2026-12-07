@@ -50,7 +50,8 @@ public class DouColetor {
     }
 
     static Documento paraDocumento(DouArtigo a, LocalDate dataEdicao, String secao) {
-        String titulo = primeiro(a.identifica(), a.titulo(), a.nome(), a.tipo(), "Ato sem título");
+        String texto = Html.paraTexto(a.textoHtml());
+        String titulo = titulo(a, texto);
         String chave = !Textos.vazio(a.id()) ? a.id() : dataEdicao + ":" + secao + ":" + a.nome();
         return new Documento(
                 FONTE,
@@ -59,12 +60,35 @@ public class DouColetor {
                 a.orgao(),
                 Textos.cortar(Textos.limpar(titulo), 1000),
                 Textos.limpar(a.ementa()),
-                Html.paraTexto(a.textoHtml()),
+                texto,
                 a.urlPdf(),
                 a.data() != null ? a.data() : dataEdicao,
                 a.secao() != null ? a.secao() : secao,
                 a.edicao(),
                 a.pagina());
+    }
+
+    /** Avisos que aparecem no lugar do nome do ato; o nome de verdade vem na linha seguinte do texto. */
+    private static final java.util.Set<String> AVISOS = java.util.Set.of("republicacao", "retificacao", "errata",
+            "republicacao parcial", "retificacoes");
+
+    /**
+     * Título do ato. Normalmente é o campo Identifica ("LEI Nº 15.573, DE 4 DE DEZEMBRO DE 2026"). Em
+     * republicações e retificações o Identifica é só o aviso ("REPUBLICAÇÃO"); aí o título junta o aviso com a
+     * primeira linha do texto que não seja o próprio aviso.
+     */
+    static String titulo(DouArtigo a, String texto) {
+        String base = primeiro(a.identifica(), a.titulo(), a.nome(), a.tipo(), "Ato sem título");
+        String chave = Textos.semAcentos(base).replaceAll("[^a-z ]", "").strip();
+        if (!AVISOS.contains(chave) || texto == null) {
+            return base;
+        }
+        return texto.lines()
+                .map(String::strip)
+                .filter(l -> !l.isEmpty() && !Textos.semAcentos(l).replaceAll("[^a-z ]", "").strip().equals(chave))
+                .findFirst()
+                .map(l -> base.strip() + ": " + Textos.cortar(l, 300))
+                .orElse(base);
     }
 
     private static String primeiro(String... valores) {

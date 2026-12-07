@@ -45,6 +45,21 @@ class ParsersTest {
     }
 
     @Test
+    void republicacaoUsaONomeDoAtoNoTitulo() {
+        DouArtigo republicacao = new DouArtigo("9", "x", "DO1", "Medida Provisória", LocalDate.of(2026, 12, 7),
+                "Atos do Poder Executivo", null, "229", "1", "REPUBLICAÇÃO", "Altera a Lei...", null, null,
+                "<p>REPUBLICAÇÃO</p><p>MEDIDA PROVISÓRIA Nº 1.405, DE 3 DE DEZEMBRO DE 2026 (*)</p><p>Altera...</p>");
+        var doc = com.portalcontador.coleta.dou.DouColetorTestAccess.paraDocumento(republicacao);
+        assertThat(doc.titulo()).isEqualTo("REPUBLICAÇÃO: MEDIDA PROVISÓRIA Nº 1.405, DE 3 DE DEZEMBRO DE 2026 (*)");
+
+        DouArtigo normal = new DouArtigo("10", "x", "DO1", "Lei", LocalDate.of(2026, 12, 7),
+                "Atos do Poder Legislativo", null, "229", "1", "LEI Nº 15.573, DE 4 DE DEZEMBRO DE 2026", null, null,
+                null, "<p>LEI Nº 15.573</p><p>Art. 1º</p>");
+        assertThat(com.portalcontador.coleta.dou.DouColetorTestAccess.paraDocumento(normal).titulo())
+                .isEqualTo("LEI Nº 15.573, DE 4 DE DEZEMBRO DE 2026");
+    }
+
+    @Test
     void xmlComDoctypeEhRecusado() throws Exception {
         String xxe = """
                 <?xml version="1.0"?><!DOCTYPE x [<!ENTITY e SYSTEM "file:///c:/windows/win.ini">]>
