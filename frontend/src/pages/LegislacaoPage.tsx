@@ -12,10 +12,10 @@ import {
 import Destaque from '../components/Destaque'
 
 const campo =
-  'rounded-md border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100'
+  'rounded-md border border-slate-300 bg-superficie px-3 py-2 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100'
 
 const STATUS_ROTULO: Record<string, { texto: string; cor: string }> = {
-  OK: { texto: 'OK', cor: 'bg-emerald-100 text-emerald-800' },
+  OK: { texto: 'OK', cor: 'bg-emerald-100 text-emerald-800 dark:text-emerald-300' },
   SEM_EDICAO: { texto: 'Sem edição', cor: 'bg-slate-100 text-slate-600' },
   ERRO: { texto: 'Erro', cor: 'bg-red-100 text-red-800' },
   DESLIGADO: { texto: 'Desligado', cor: 'bg-amber-100 text-amber-800' },
@@ -59,7 +59,7 @@ function PainelColeta({ onColetou }: { onColetou: () => void }) {
   const ultima = status?.ultimas[0]
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <section className="rounded-xl border border-slate-200 bg-superficie p-4 shadow-sm">
       <div className="flex flex-wrap items-center gap-3">
         <div className="text-sm text-slate-600">
           <span className="font-medium text-slate-900">{total.toLocaleString('pt-BR')}</span> documentos na base
@@ -88,7 +88,7 @@ function PainelColeta({ onColetou }: { onColetou: () => void }) {
           INLABS_EMAIL e INLABS_SENHA no servidor. As notícias da Receita já são coletadas.
         </p>
       )}
-      {resultado && <p className="mt-3 rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{resultado}</p>}
+      {resultado && <p className="mt-3 rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:text-emerald-300">{resultado}</p>}
       {erro && <p className="mt-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{erro}</p>}
 
       {aberto && status && (
@@ -223,7 +223,7 @@ export default function LegislacaoPage() {
           placeholder='Buscar. Ex.: split payment   "simples nacional"   CBS -portaria'
           className={`${campo} min-w-64 flex-1`}
         />
-        <button className="rounded-md bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-900">
+        <button className="rounded-md bg-grafite-800 px-4 py-2 text-sm font-medium text-white hover:bg-grafite-900">
           Buscar
         </button>
       </form>
@@ -286,7 +286,7 @@ export default function LegislacaoPage() {
 
       <ul className="mt-2 space-y-3">
         {resultado?.itens.map((d) => (
-          <li key={d.id} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <li key={d.id} className="rounded-xl border border-slate-200 bg-superficie p-4 shadow-sm">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               <span>{formatarData(d.dataPublicacao)}</span>
               <span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-600">{NOMES_FONTES[d.fonte] ?? d.fonte}</span>
@@ -295,7 +295,7 @@ export default function LegislacaoPage() {
             <Link
               to={`/legislacao/${d.id}`}
               state={{ voltar: `/legislacao?${consulta}` }}
-              className="mt-1 block font-semibold text-slate-900 hover:text-emerald-800 hover:underline"
+              className="mt-1 block font-semibold text-slate-900 hover:text-emerald-800 dark:hover:text-emerald-300 hover:underline"
             >
               {d.titulo}
             </Link>
@@ -320,7 +320,7 @@ export default function LegislacaoPage() {
           <button
             disabled={pagina === 0}
             onClick={() => irParaPagina(pagina - 1)}
-            className="rounded-md border border-slate-300 bg-white px-3 py-1.5 disabled:opacity-40"
+            className="rounded-md border border-slate-300 bg-superficie px-3 py-1.5 disabled:opacity-40"
           >
             Anterior
           </button>
@@ -330,7 +330,7 @@ export default function LegislacaoPage() {
           <button
             disabled={pagina + 1 >= totalPaginas}
             onClick={() => irParaPagina(pagina + 1)}
-            className="rounded-md border border-slate-300 bg-white px-3 py-1.5 disabled:opacity-40"
+            className="rounded-md border border-slate-300 bg-superficie px-3 py-1.5 disabled:opacity-40"
           >
             Próxima
           </button>

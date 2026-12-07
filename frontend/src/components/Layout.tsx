@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router'
 import type { Me } from '../api'
+import BotaoTema from './BotaoTema'
 
 const links = [
   { to: '/', label: 'Início', end: true },
@@ -11,7 +12,7 @@ const links = [
 export default function Layout({ me, onSair }: { me: Me; onSair: () => void }) {
   return (
     <div className="min-h-screen">
-      <header className="border-b border-slate-200 bg-white">
+      <header className="border-b border-slate-200 bg-superficie">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
           <NavLink to="/" className="text-lg font-semibold text-slate-900">
             Portal do Contador
@@ -24,7 +25,7 @@ export default function Layout({ me, onSair }: { me: Me; onSair: () => void }) {
                 end={l.end}
                 className={({ isActive }) =>
                   `rounded-md px-3 py-1.5 text-sm ${
-                    isActive ? 'bg-emerald-50 font-medium text-emerald-800' : 'text-slate-600 hover:bg-slate-100'
+                    isActive ? 'bg-emerald-50 font-medium text-emerald-800 dark:text-emerald-300' : 'text-slate-600 hover:bg-slate-100'
                   }`
                 }
               >
@@ -33,6 +34,7 @@ export default function Layout({ me, onSair }: { me: Me; onSair: () => void }) {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-3 text-sm text-slate-500">
+            <BotaoTema />
             <span>{me.usuario}</span>
             <button onClick={onSair} className="rounded-md px-2 py-1 hover:bg-slate-100 hover:text-slate-800">
               Sair

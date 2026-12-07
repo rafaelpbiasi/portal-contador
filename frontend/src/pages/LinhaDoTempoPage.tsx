@@ -54,7 +54,7 @@ export default function LinhaDoTempoPage() {
 
       <section className="mt-8">
         <h2 className="text-lg font-semibold text-slate-900">Situação de cada tributo por ano</h2>
-        <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-superficie shadow-sm">
           <table className="w-full text-left text-sm">
             <thead className="bg-slate-50 text-slate-600">
               <tr>
@@ -91,7 +91,7 @@ export default function LinhaDoTempoPage() {
               className={`rounded-full border px-3 py-1 text-xs ${
                 filtro === t
                   ? 'border-emerald-700 bg-emerald-700 text-white'
-                  : 'border-slate-300 bg-white text-slate-600 hover:border-slate-400'
+                  : 'border-slate-300 bg-superficie text-slate-600 hover:border-slate-400'
               }`}
             >
               {t}
@@ -110,13 +110,13 @@ export default function LinhaDoTempoPage() {
                       ? 'bg-emerald-600 ring-emerald-300'
                       : s === 'passado'
                         ? 'bg-slate-400 ring-slate-200'
-                        : 'bg-white ring-slate-300'
+                        : 'bg-superficie ring-slate-300'
                   }`}
                 />
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   <time className="font-medium text-slate-500">{formatarData(m.data)}</time>
                   {s === 'atual' && (
-                    <span className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800">
+                    <span className="rounded bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-800 dark:text-emerald-300">
                       Fase atual
                     </span>
                   )}
@@ -136,7 +136,7 @@ export default function LinhaDoTempoPage() {
                 <ul className="mt-2 space-y-0.5 text-sm">
                   {m.fontes.map((f) => (
                     <li key={f.url}>
-                      <a href={f.url} target="_blank" rel="noreferrer" className="text-emerald-700 hover:underline">
+                      <a href={f.url} target="_blank" rel="noreferrer" className="text-emerald-700 dark:text-emerald-300 hover:underline">
                         {f.titulo} ↗
                       </a>
                     </li>

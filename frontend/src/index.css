@@ -1,8 +1,59 @@
 @import "tailwindcss";
 
+/* Tema escuro ligado pela classe .dark no <html> (ver index.html e components/BotaoTema.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+
+  /* Fundo de cartões, campos e cabeçalho (branco no claro). */
+  --color-superficie: #fff;
+
+  /* Cinzas que não mudam com o tema: blocos de código e botões escuros. */
+  --color-grafite-100: oklch(96.8% 0.007 247.896);
+  --color-grafite-600: oklch(44.6% 0.043 257.281);
+  --color-grafite-700: oklch(37.2% 0.044 257.287);
+  --color-grafite-800: oklch(27.9% 0.041 260.031);
+  --color-grafite-900: oklch(20.8% 0.042 265.755);
+}
+
+/*
+ * Tema escuro: em vez de repetir "dark:" em cada componente, a escala de cinza (slate) é invertida e os tons
+ * claros de destaque (fundos 50-200) viram tons escuros translúcidos. Textos coloridos ficam claros.
+ */
+.dark {
+  color-scheme: dark;
+
+  --color-superficie: oklch(20.8% 0.042 265.755);
+
+  --color-slate-50: oklch(12.9% 0.042 264.695);
+  --color-slate-100: oklch(25% 0.041 262);
+  --color-slate-200: oklch(30% 0.041 260.031);
+  --color-slate-300: oklch(40% 0.044 257.287);
+  --color-slate-400: oklch(50% 0.043 257.281);
+  --color-slate-500: oklch(70.4% 0.04 256.788);
+  --color-slate-600: oklch(78% 0.03 254);
+  --color-slate-700: oklch(86.9% 0.022 252.894);
+  --color-slate-800: oklch(92.9% 0.013 255.508);
+  --color-slate-900: oklch(96.8% 0.007 247.896);
+
+  --color-emerald-50: oklch(37.8% 0.077 168.94 / 0.35);
+  --color-emerald-100: oklch(37.8% 0.077 168.94 / 0.6);
+  --color-emerald-200: oklch(43.2% 0.095 166.913);
+  --color-emerald-900: oklch(90.5% 0.093 164.15);
+
+  --color-amber-50: oklch(41.4% 0.112 45.904 / 0.3);
+  --color-amber-100: oklch(41.4% 0.112 45.904 / 0.55);
+  --color-amber-200: oklch(47.3% 0.137 46.201);
+  --color-amber-700: oklch(87.9% 0.169 91.605);
+  --color-amber-800: oklch(90% 0.14 93);
+  --color-amber-900: oklch(92.4% 0.12 95.746);
+
+  --color-red-50: oklch(39.6% 0.141 25.723 / 0.3);
+  --color-red-100: oklch(39.6% 0.141 25.723 / 0.55);
+  --color-red-700: oklch(80.8% 0.114 19.571);
+  --color-red-800: oklch(88.5% 0.062 18.334);
 }
 
 body {

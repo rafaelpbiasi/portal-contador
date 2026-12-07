@@ -1,3 +1,4 @@
+import BotaoTema from '../components/BotaoTema'
 import { useState, type FormEvent } from 'react'
 import { api, ApiError } from '../api'
 
@@ -28,8 +29,9 @@ export default function Login({ onEntrar }: { onEntrar: () => Promise<void> }) {
   }
 
   return (
-    <div className="grid min-h-screen place-items-center px-4">
-      <form onSubmit={entrar} className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="relative grid min-h-screen place-items-center px-4">
+      <BotaoTema className="absolute top-4 right-4" />
+      <form onSubmit={entrar} className="w-full max-w-sm rounded-xl border border-slate-200 bg-superficie p-6 shadow-sm">
         <h1 className="text-xl font-semibold text-slate-900">Portal do Contador</h1>
         <p className="mt-1 text-sm text-slate-500">Entre para continuar.</p>
 

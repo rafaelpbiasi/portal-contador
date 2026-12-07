@@ -15,7 +15,7 @@ export default function DocumentoPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link to={voltar} className="text-sm text-emerald-700 hover:underline">
+      <Link to={voltar} className="text-sm text-emerald-700 dark:text-emerald-300 hover:underline">
         ← Voltar à busca
       </Link>
 
@@ -23,7 +23,7 @@ export default function DocumentoPage() {
       {!doc && !erro && <p className="mt-4 text-slate-500">Carregando…</p>}
 
       {doc && (
-        <article className="mt-4 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <article className="mt-4 rounded-xl border border-slate-200 bg-superficie p-6 shadow-sm">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
             <span>{formatarData(doc.dataPublicacao)}</span>
             <span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-600">{NOMES_FONTES[doc.fonte] ?? doc.fonte}</span>
@@ -48,7 +48,7 @@ export default function DocumentoPage() {
               href={doc.url}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-block text-sm text-emerald-700 hover:underline"
+              className="mt-4 inline-block text-sm text-emerald-700 dark:text-emerald-300 hover:underline"
             >
               Ver na fonte oficial ↗
             </a>

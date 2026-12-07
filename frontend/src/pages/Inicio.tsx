@@ -35,7 +35,7 @@ export default function Inicio() {
           <Link
             key={c.to}
             to={c.to}
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-emerald-400 hover:shadow"
+            className="rounded-xl border border-slate-200 bg-superficie p-5 shadow-sm transition hover:border-emerald-400 hover:shadow"
           >
             <h2 className="font-semibold text-slate-900">{c.titulo}</h2>
             <p className="mt-1 text-sm text-slate-600">{c.texto}</p>
