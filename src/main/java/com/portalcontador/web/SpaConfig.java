@@ -12,7 +12,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class SpaConfig implements WebMvcConfigurer {
 
     /** Mantenha em sincronia com as rotas de frontend/src/App.tsx. */
-    static final String[] ROTAS = {"/login", "/sql", "/linha-do-tempo"};
+    static final String[] ROTAS = {"/login", "/sql", "/linha-do-tempo", "/legislacao", "/legislacao/*"};
 
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {

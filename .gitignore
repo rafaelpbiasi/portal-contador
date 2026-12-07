@@ -10,6 +10,9 @@ frontend/dist/
 # Gerado pelo "npm run build" do frontend
 src/main/resources/static/
 
+# Banco Postgres embutido (desenvolvimento local)
+data/
+
 # IDEs
 .idea/
 *.iml

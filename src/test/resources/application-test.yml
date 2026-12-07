@@ -5,3 +5,11 @@ app:
     chave-lembrar: chave-de-teste
   llm:
     api-key: ""
+  banco:
+    embutido: true
+    diretorio: ""
+  coleta:
+    token: token-de-teste
+    inlabs:
+      email: ""
+      senha: ""

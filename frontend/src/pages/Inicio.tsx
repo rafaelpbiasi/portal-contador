@@ -1,6 +1,11 @@
-import { Link } from 'react-router'
+﻿import { Link } from 'react-router'
 
 const prontos = [
+  {
+    to: '/legislacao',
+    titulo: 'Legislação e notícias',
+    texto: 'Atos do DOU (Fazenda, Receita, leis e decretos) e notícias da Receita, coletados todo dia, com busca.',
+  },
   {
     to: '/linha-do-tempo',
     titulo: 'Linha do tempo da reforma',
@@ -14,7 +19,6 @@ const prontos = [
 ]
 
 const emBreve = [
-  { titulo: 'Legislação e notícias do dia', texto: 'Coleta diária do DOU, Receita Federal e notas técnicas, com busca.' },
   { titulo: 'Pergunte à legislação', texto: 'Respostas com citação da lei, decreto, IN ou nota técnica de onde vieram.' },
   { titulo: 'Comparador de versões', texto: 'O que mudou em um artigo entre duas datas, lado a lado.' },
   { titulo: 'Simuladores', texto: 'Carga atual × CBS e IBS por setor, com os créditos.' },
@@ -26,7 +30,7 @@ export default function Inicio() {
       <h1 className="text-2xl font-semibold text-slate-900">Início</h1>
       <p className="mt-1 text-slate-600">Informação tributária em um só lugar. A interpretação é sua.</p>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {prontos.map((c) => (
           <Link
             key={c.to}
@@ -40,7 +44,7 @@ export default function Inicio() {
       </div>
 
       <h2 className="mt-10 text-sm font-semibold tracking-wide text-slate-500 uppercase">Em construção</h2>
-      <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-3 grid gap-4 sm:grid-cols-3">
         {emBreve.map((c) => (
           <div key={c.titulo} className="rounded-xl border border-dashed border-slate-300 p-4">
             <h3 className="font-medium text-slate-700">{c.titulo}</h3>

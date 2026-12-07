@@ -2,6 +2,16 @@
 spring:
   main:
     lazy-initialization: true
+  # Postgres gratuito hospedado (Neon).
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 2
+      # O Neon encerra conexões ociosas; mantenha abaixo do timeout dele.
+      max-lifetime: 300000
+      idle-timeout: 60000
 
 server:
   # O Cloud Run termina o HTTPS e repassa X-Forwarded-*; assim os cookies saem com "Secure".

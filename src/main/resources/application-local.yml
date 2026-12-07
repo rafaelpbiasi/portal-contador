@@ -1,6 +1,17 @@
 # Desenvolvimento local. Login padrão admin / admin (troque com APP_USUARIO e APP_SENHA se quiser).
+# Banco: Postgres embutido guardado em ./data/pg. Para usar outro (ex.: o Neon), defina
+# BANCO_EMBUTIDO=false e DATABASE_URL, DATABASE_USERNAME e DATABASE_PASSWORD.
+spring:
+  datasource:
+    url: ${DATABASE_URL:}
+    username: ${DATABASE_USERNAME:}
+    password: ${DATABASE_PASSWORD:}
+
 app:
   auth:
     usuario: ${APP_USUARIO:admin}
     senha: ${APP_SENHA:admin}
     chave-lembrar: ${APP_CHAVE_LEMBRAR:chave-local-so-para-desenvolvimento}
+  banco:
+    embutido: ${BANCO_EMBUTIDO:true}
+    diretorio: ./data/pg

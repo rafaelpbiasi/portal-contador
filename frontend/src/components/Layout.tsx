@@ -3,6 +3,7 @@ import type { Me } from '../api'
 
 const links = [
   { to: '/', label: 'Início', end: true },
+  { to: '/legislacao', label: 'Legislação e notícias' },
   { to: '/linha-do-tempo', label: 'Linha do tempo da reforma' },
   { to: '/sql', label: 'Assistente de SQL' },
 ]

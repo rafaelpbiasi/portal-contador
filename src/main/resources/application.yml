@@ -10,6 +10,12 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+  datasource:
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 0
+  flyway:
+    locations: classpath:db/migration
 
 server:
   port: ${PORT:8080}
@@ -32,6 +38,23 @@ app:
     model: ${LLM_MODEL:claude-opus-5-5}
     max-tokens: 16000
     timeout: PT120S
+  banco:
+    embutido: false
+  coleta:
+    token: ${COLETA_TOKEN:}
+    dias-retroativos: 3
+    inlabs:
+      email: ${INLABS_EMAIL:}
+      senha: ${INLABS_SENHA:}
+      secoes: DO1,DO1E
+    orgaos-dou:
+      - Ministério da Fazenda
+      - Atos do Poder Legislativo
+      - Atos do Poder Executivo
+    feeds:
+      - fonte: RFB_NOTICIAS
+        nome: Receita Federal - últimas notícias
+        url: https://www.gov.br/receitafederal/pt-br/assuntos/noticias/ultimas-noticias/RSS
 
 logging:
   level:

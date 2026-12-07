@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import { api, ApiError, type Me } from './api'
 import Layout from './components/Layout'
+import DocumentoPage from './pages/DocumentoPage'
 import Inicio from './pages/Inicio'
+import LegislacaoPage from './pages/LegislacaoPage'
 import LinhaDoTempoPage from './pages/LinhaDoTempoPage'
 import Login from './pages/Login'
 import SqlPage from './pages/SqlPage'
@@ -48,6 +50,8 @@ export default function App() {
     <Routes>
       <Route element={<Layout me={me} onSair={sair} />}>
         <Route index element={<Inicio />} />
+        <Route path="legislacao" element={<LegislacaoPage />} />
+        <Route path="legislacao/:id" element={<DocumentoPage />} />
         <Route path="linha-do-tempo" element={<LinhaDoTempoPage />} />
         <Route path="sql" element={<SqlPage iaHabilitada={me.iaHabilitada} />} />
         <Route path="login" element={<Navigate to="/" replace />} />

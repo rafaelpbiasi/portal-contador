@@ -6,6 +6,8 @@ import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import com.portalcontador.coleta.ColetaController;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,7 +30,11 @@ class CabecalhoAntiCsrfFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return !request.getRequestURI().startsWith("/api/") || METODOS_SEGUROS.contains(request.getMethod());
+        String uri = request.getRequestURI();
+        return !uri.startsWith("/api/")
+                || METODOS_SEGUROS.contains(request.getMethod())
+                // Chamada do Cloud Scheduler, protegida por token próprio (ColetaController).
+                || uri.equals(ColetaController.ROTA_AGENDADA);
     }
 
     @Override

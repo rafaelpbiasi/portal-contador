@@ -95,6 +95,76 @@ export interface LinhaQuadro {
   icmsIss: string
 }
 
+export interface DocumentoResumo {
+  id: number
+  fonte: string
+  tipo: string | null
+  orgao: string | null
+  titulo: string
+  ementa: string | null
+  url: string | null
+  dataPublicacao: string
+  trecho: string | null
+}
+
+export interface Pagina<T> {
+  itens: T[]
+  total: number
+  pagina: number
+  tamanho: number
+}
+
+export interface DocumentoDetalhe {
+  id: number
+  fonte: string
+  tipo: string | null
+  orgao: string | null
+  titulo: string
+  ementa: string | null
+  texto: string | null
+  url: string | null
+  dataPublicacao: string
+  secao: string | null
+  edicao: string | null
+  pagina: string | null
+}
+
+export interface ExecucaoColeta {
+  id: number
+  fonte: string
+  referencia: string
+  iniciadaEm: string
+  terminadaEm: string | null
+  status: string
+  lidos: number
+  novos: number
+  mensagem: string | null
+}
+
+export interface StatusColeta {
+  douConfigurado: boolean
+  orgaosDou: string[]
+  feeds: { fonte: string; nome: string; url: string }[]
+  totais: Record<string, number>
+  ultimas: ExecucaoColeta[]
+}
+
+export interface ResumoColeta {
+  executada: boolean
+  mensagem: string
+  linhas: { fonte: string; referencia: string; status: string; lidos: number; novos: number; mensagem: string | null }[]
+}
+
+export const NOMES_FONTES: Record<string, string> = {
+  DOU: 'Diário Oficial da União',
+  RFB_NOTICIAS: 'Notícias da Receita Federal',
+}
+
+export function formatarData(iso: string) {
+  const [ano, mes, dia] = iso.slice(0, 10).split('-')
+  return `${dia}/${mes}/${ano}`
+}
+
 export interface LinhaDoTempo {
   atualizadoEm: string
   revisado: boolean

@@ -12,7 +12,46 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 @ConfigurationProperties(prefix = "app")
 public record AppProperties(
         @DefaultValue Auth auth,
-        @DefaultValue Llm llm) {
+        @DefaultValue Llm llm,
+        @DefaultValue Coleta coleta) {
+
+    /**
+     * Coleta diária de documentos.
+     *
+     * @param token           segredo que o Cloud Scheduler envia em {@code X-Coleta-Token}; vazio = rota desligada
+     * @param diasRetroativos quantos dias para trás a coleta do DOU confere a cada execução
+     * @param inlabs          acesso ao INLABS (dados abertos do DOU)
+     * @param orgaosDou       prefixos da hierarquia do órgão (campo artCategory) que entram no portal
+     * @param feeds           feeds RSS de notícias
+     */
+    public record Coleta(
+            @DefaultValue("") String token,
+            @DefaultValue("3") int diasRetroativos,
+            @DefaultValue Inlabs inlabs,
+            @DefaultValue({"Ministério da Fazenda", "Atos do Poder Legislativo", "Atos do Poder Executivo"})
+            java.util.List<String> orgaosDou,
+            @DefaultValue java.util.List<Feed> feeds) {
+    }
+
+    /**
+     * @param secoes edições baixadas por dia (DO1 = seção 1; DO1E = edição extra da seção 1)
+     */
+    public record Inlabs(
+            @DefaultValue("") String email,
+            @DefaultValue("") String senha,
+            @DefaultValue("https://inlabs.in.gov.br") String url,
+            @DefaultValue({"DO1", "DO1E"}) java.util.List<String> secoes) {
+
+        public boolean configurado() {
+            return !email.isBlank() && !senha.isBlank();
+        }
+    }
+
+    /**
+     * @param fonte código gravado em documento.fonte (ex.: RFB_NOTICIAS)
+     */
+    public record Feed(String fonte, String nome, String url) {
+    }
 
     /**
      * Login de usuário único.

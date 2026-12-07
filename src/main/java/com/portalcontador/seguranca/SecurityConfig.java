@@ -18,9 +18,9 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 import org.springframework.security.web.authentication.logout.LogoutFilter;
 import org.springframework.security.web.authentication.rememberme.TokenBasedRememberMeServices;
-import org.springframework.security.web.authentication.rememberme.TokenBasedRememberMeServices.RememberMeTokenAlgorithm;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.portalcontador.coleta.ColetaController;
 import com.portalcontador.config.AppProperties;
 
 import jakarta.servlet.http.HttpServletResponse;
@@ -62,8 +62,7 @@ public class SecurityConfig {
         if (auth.chaveLembrar().isBlank()) {
             throw new IllegalStateException("Defina APP_CHAVE_LEMBRAR (texto aleatório e longo).");
         }
-        TokenBasedRememberMeServices services =
-                new TokenBasedRememberMeServices(auth.chaveLembrar(), uds, RememberMeTokenAlgorithm.SHA256);
+        TokenBasedRememberMeServices services = new LembrarDeMim(auth.chaveLembrar(), uds, auth.senha());
         services.setAlwaysRemember(true);
         services.setTokenValiditySeconds((int) auth.lembrarPor().toSeconds());
         services.setCookieName("portal-lembrar");
@@ -77,7 +76,7 @@ public class SecurityConfig {
             .csrf(AbstractHttpConfigurer::disable)
             .addFilterBefore(new CabecalhoAntiCsrfFilter(limite), LogoutFilter.class)
             .authorizeHttpRequests(a -> a
-                .requestMatchers("/api/login", "/api/health").permitAll()
+                .requestMatchers("/api/login", "/api/health", ColetaController.ROTA_AGENDADA).permitAll()
                 .requestMatchers("/api/**").authenticated()
                 .anyRequest().permitAll())
             .formLogin(f -> f

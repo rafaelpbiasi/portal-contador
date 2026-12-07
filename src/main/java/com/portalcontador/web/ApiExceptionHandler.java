@@ -39,6 +39,18 @@ public class ApiExceptionHandler {
         return erro(HttpStatus.BAD_REQUEST, msg);
     }
 
+    @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+    ResponseEntity<Map<String, String>> status(org.springframework.web.server.ResponseStatusException e) {
+        String msg = e.getReason() != null ? e.getReason() : "Erro " + e.getStatusCode().value();
+        return ResponseEntity.status(e.getStatusCode()).body(Map.of("erro", msg));
+    }
+
+    @ExceptionHandler(org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class)
+    ResponseEntity<Map<String, String>> tipoInvalido(
+            org.springframework.web.method.annotation.MethodArgumentTypeMismatchException e) {
+        return erro(HttpStatus.BAD_REQUEST, "Valor inválido em " + e.getName() + ".");
+    }
+
     private static ResponseEntity<Map<String, String>> erro(HttpStatus status, String mensagem) {
         return ResponseEntity.status(status).body(Map.of("erro", mensagem));
     }
